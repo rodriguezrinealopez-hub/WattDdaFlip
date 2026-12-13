@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WattDaFlip — Camera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="app-body">
+
+<div class="app-shell">
+
+    <header class="app-header">
+        <a class="logo" href="index.html">WattDaFlip ♡</a>
+        <nav class="page-nav">
+            <a href="index.html">HOME</a>
+            <a class="active" href="camera.html">CAMERA</a>
+            <a href="editing.html">EDIT</a>
+            <a href="export.html">EXPORT</a>
+        </nav>
+    </header>
+
+    <main class="camera-layout">
+
+        <div class="page-heading">
+            <span class="eyebrow">♡ PHOTO SESSION ♡</span>
+            <h1>Let's take some pictures!</h1>
+            <p>Make a little memory. Record a moment, frame by frame.</p>
+        </div>
+
+        <div class="camera-grid">
+
+            <section class="camera-box">
+                <div class="camera-top">
+                    <span>LIVE VIEWFINDER</span>
+                    <span id="cameraStatus">CAMERA OFF</span>
+                </div>
+
+                <div class="viewfinder">
+                    <video id="cameraVideo" autoplay playsinline muted></video>
+                    <canvas id="flashOverlay"></canvas>
+                    <div id="countdown" class="countdown"></div>
+                    <div class="viewfinder-corners"></div>
+                </div>
+
+                <div class="camera-actions">
+                    <button id="startCamera" class="brown-button">START CAMERA</button>
+                    <button id="flashButton" class="pink-button">FLASH: OFF</button>
+                </div>
+
+                <p class="camera-help">Allow camera permission when your browser asks.</p>
+            </section>
+
+            <aside class="camera-settings">
+
+                <div class="setting-card">
+                    <h3>♡ VIDEO LENGTH</h3>
+                    <div class="timer-options">
+                        <button class="timer-choice active" data-time="5">5 SEC</button>
+                        <button class="timer-choice" data-time="10">10 SEC</button>
+                        <button class="timer-choice" data-time="15">15 SEC</button>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <h3>♡ COUNTDOWN</h3>
+                    <div class="timer-options">
+                        <button class="countdown-choice active" data-countdown="3">3 SEC</button>
+                        <button class="countdown-choice" data-countdown="5">5 SEC</button>
+                        <button class="countdown-choice" data-countdown="10">10 SEC</button>
+                    </div>
+                </div>
+
+                <div class="setting-card">
+                    <h3>♡ FILTERS</h3>
+                    <div class="filter-options">
+                        <button class="filter-choice active" data-filter="none">Original</button>
+                        <button class="filter-choice" data-filter="soft">Soft Pink</button>
+                        <button class="filter-choice" data-filter="warm">Vintage</button>
+                        <button class="filter-choice" data-filter="mono">B&amp;W</button>
+                        <button class="filter-choice" data-filter="berry">Berry</button>
+                    </div>
+                </div>
+
+                <div class="setting-card session-card">
+                    <h3>♡ YOUR SESSION</h3>
+                    <div class="session-count">
+                        <span id="videoCount">0</span>
+                        <span>VIDEO RECORDED</span>
+                    </div>
+
+                    <div class="mini-strip" id="miniStrip">
+                        <div class="mini-frame">▶</div>
+                    </div>
+
+                    <button id="captureButton" class="capture-button" disabled>
+                        ♥ RECORD VIDEO
+                    </button>
+
+                    <button id="retakeButton" class="pink-button full-button">
+                        RETAKE SESSION
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <center>
+        <section class="strip-preview-section">
+            <h2>YOUR FRAME SEQUENCE</h2>
+            <center>
+            <p>Your video will be converted into frames for editing.</p> <br>
+
+            <div id="photoStrip" class="photo-strip">
+                <div class="strip-placeholder">Your recorded frames will appear here ♡</div>
+            </div>
+
+            <div class="bottom-actions">
+                <button id="goEditButton" class="brown-button" disabled>
+                    CONTINUE TO EDIT ↗
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        MADE WITH LOVE, LACE & CHOCOLATE ♡
+    </footer>
+</div>
+    <div id="videoModal" class="video-modal">
+        <div class="video-modal-content">
+            <button id="closeVideoModal" class="close-video-modal">×</button>
+            <video id="modalVideo" controls></video>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

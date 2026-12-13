@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WattDaFlip — Editing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-body">
+
+<div class="app-shell">
+
+    <header class="app-header">
+
+        <a class="logo" href="index.html">WattDaFlip ♡</a>
+
+        <nav class="page-nav">
+            <a href="index.html">HOME</a>
+            <a href="camera.html">CAMERA</a>
+            <a class="active" href="editing.html">EDIT</a>
+            <a href="export.html">EXPORT</a>
+        </nav>
+
+    </header>
+
+    <main class="editor-layout">
+
+        <div class="page-heading">
+
+            <span class="eyebrow">♡ YOUR SCRAPBOOK ♡</span>
+
+            <h1>Little moments, decorated.</h1>
+
+            <p>Select a frame from your video and decorate it individually.</p>
+
+        </div>
+
+        <div class="editor-workspace">
+
+            <aside class="editor-tools">
+
+                <h3>♡ TOOLS</h3>
+
+                <button class="tool-button active" data-tool="pen" type="button">
+                    ✎ Pen
+                </button>
+
+                <button class="tool-button" data-tool="eraser" type="button">
+                    ⌫ Eraser
+                </button>
+
+                <label class="tool-label" for="penColor">PEN COLOR</label>
+
+                <input type="color" id="penColor" value="#6b3d32">
+
+                <label class="tool-label" for="penSize">PEN SIZE</label>
+
+                <input type="range" id="penSize" min="1" max="30" value="5">
+
+                <span id="penSizeLabel">5 px</span>
+
+                <div class="sticker-area">
+
+                    <h3>♡ STICKERS</h3>
+
+                    <div class="sticker-grid" id="builtinStickerGrid">
+
+                        <button class="sticker-button" type="button" data-sticker="♡">♡</button>
+                        <button class="sticker-button" type="button" data-sticker="♥">♥</button>
+                        <button class="sticker-button" type="button" data-sticker="🎀">🎀</button>
+                        <button class="sticker-button" type="button" data-sticker="✿">✿</button>
+                        <button class="sticker-button" type="button" data-sticker="🍓">🍓</button>
+                        <button class="sticker-button" type="button" data-sticker="☆">☆</button>
+                        <button class="sticker-button" type="button" data-sticker="🧸">🧸</button>
+                        <button class="sticker-button" type="button" data-sticker="☁">☁</button>
+                        <button class="sticker-button" type="button" data-sticker="୨୧">୨୧</button>
+                        <button class="sticker-button" type="button" data-sticker="✧">✧</button>
+                        <button class="sticker-button" type="button" data-sticker="💌">💌</button>
+                        <button class="sticker-button" type="button" data-sticker="🌷">🌷</button>
+
+                    </div>
+
+                    <br>
+
+                    <p class="sticker-hint">
+                        Choose a sticker to add to the selected frame.
+                    </p>
+
+                    <div class="custom-sticker-upload">
+
+                        <h4>♡ YOUR OWN STICKERS</h4>
+
+                        <label
+                            for="stickerUpload"
+                            class="pink-button full-button upload-sticker-label"
+                        >
+                            + UPLOAD PHOTO
+                        </label>
+
+                        <input
+                            type="file"
+                            id="stickerUpload"
+                            accept="image/*"
+                            multiple
+                            hidden
+                        >
+
+                        <br>
+
+                        <p class="sticker-hint">
+                            Upload photos, pets, selfies, doodles, or favorite images.
+                        </p>
+
+                        <br>
+
+                        <button
+                            id="removeStickerBackground"
+                            class="brown-button full-button"
+                            type="button"
+                            disabled
+                        >
+                            ✧ REMOVE BACKGROUND
+                        </button>
+
+                        <br>
+
+                        <p class="sticker-hint">
+                            Optional background removal for the selected uploaded sticker.
+                        </p>
+
+                        <br>
+
+                        <div class="uploaded-stickers-section">
+
+                            <h4>YOUR STICKER COLLECTION</h4>
+
+                            <div
+                                id="uploadedStickerTray"
+                                class="uploaded-sticker-tray"
+                            >
+                                <p class="strip-placeholder">
+                                    Your uploaded stickers will appear here ♡
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button
+                    id="clearPage"
+                    class="pink-button full-button"
+                    type="button"
+                >
+                    CLEAR FRAME
+                </button>
+
+            </aside>
+
+            <section class="book-editor">
+
+                <div class="book-toolbar">
+
+                    <span>WATTD A FLIP · MEMORY BOOK</span>
+
+                    <span id="currentPageLabel">FRAME 01</span>
+
+                </div>
+
+                <div class="flipbook" id="flipbook">
+
+                    <div class="book-page selected" id="currentFramePage">
+
+                        <div class="page-number" id="currentFrameNumber">
+                            ♡ FRAME 01 ♡
+                        </div>
+
+                        <canvas
+                            class="edit-canvas"
+                            id="editCanvas"
+                            aria-label="Selected video frame editing canvas"
+                        ></canvas>
+
+                    </div>
+
+                </div>
+
+                <div class="editor-bottom">
+
+                    <button
+                        id="prevPage"
+                        class="pink-button"
+                        type="button"
+                    >
+                        ← PREVIOUS
+                    </button>
+
+                    <span id="pageIndicator">1 / 1</span>
+
+                    <button
+                        id="nextPage"
+                        class="pink-button"
+                        type="button"
+                    >
+                        NEXT →
+                    </button>
+
+                </div>
+
+                <p class="editor-hint">
+                    Choose a frame below · Edits stay on their own frame
+                </p>
+
+                <div class="frame-filmstrip-section">
+
+                    <h3>♡ YOUR FRAMES</h3>
+
+                    <div id="frameFilmstrip" class="frame-filmstrip">
+
+                        <p class="strip-placeholder">
+                            Your recorded frames will appear here ♡
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <br>
+
+        <div class="editor-footer-actions">
+
+            <a href="camera.html" class="pink-button">
+                ← BACK TO CAMERA
+            </a>
+
+            <a href="export.html" class="brown-button">
+                FINISH &amp; EXPORT ↗
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="app-footer">
+        DECORATE YOUR MEMORIES ♡
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+<script src="editing.js"></script>
+
+</body>
+</html>
